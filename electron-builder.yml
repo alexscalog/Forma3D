@@ -1,0 +1,31 @@
+appId: com.alexscalog.forma3d
+productName: Forma3D
+copyright: Copyright © 2026 Forma3D
+directories:
+  buildResources: build
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Forma3D
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+portable:
+  artifactName: "${productName}-${version}-Portable-x64.exe"
+artifactName: "${productName}-${version}-Setup-x64.${ext}"
